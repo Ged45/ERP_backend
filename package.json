@@ -5,8 +5,10 @@
   "main": "dist/main.js",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/main.js",
-    "test": "npm run build && node --test test/*.test.js"
+    "start": "node --env-file-if-exists=.env --env-file-if-exists=.env.local dist/main.js",
+    "test": "npm run build && node --test test/*.test.js",
+    "db:migrate": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate.js",
+    "smoke": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/smoke.js"
   },
   "repository": {
     "type": "git",
@@ -17,14 +19,23 @@
   "license": "UNLICENSED",
   "type": "commonjs",
   "dependencies": {
+    "@neon/ai-sdk-provider": "^1.11.0",
+    "@neon/config": "^1.20.2",
+    "@neon/env": "^2.2.3",
+    "@neon/realtime": "^0.3.1",
     "@nestjs/common": "^12.8.0",
     "@nestjs/core": "^12.8.0",
     "@nestjs/platform-express": "^12.8.0",
+    "ai": "^7.1.23",
+    "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.2"
+    "rxjs": "^7.8.2",
+    "ws": "^8.23.4"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2",
     "typescript": "^5.9.3"
   }
 }
